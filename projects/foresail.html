@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foresail — цифровой двойник хаба МТК «Север–Юг» · Ислам Исмаилов</title>
+    <meta
+      name="description"
+      content="Foresail — предиктивный цифровой двойник мультимодального хаба МТК «Север–Юг». Хакатон КЦФ 2026, кейс 2, трек 3."
+    />
+    <meta name="theme-color" content="#7EF221" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Foresail — цифровой двойник хаба МТК «Север–Юг»" />
+    <meta property="og:image" content="/img/projects/foresail-1.jpg" />
+    <link rel="expect" href="#gallery" blocking="render" />
+    <link rel="preload" as="image" href="/img/projects/foresail-1.jpg" fetchpriority="high" />
+    <script>
+      /* Короткое появление по умолчанию; при межстраничном View Transition его заменяет перелёт обложки */
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion', 'is-entering');
+        window.addEventListener('pagereveal', function (e) {
+          if (e.viewTransition) d.classList.remove('is-entering');
+        });
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/case.css" />
+    <script type="module" src="/src/js/case.js"></script>
+  </head>
+  <body>
+    <div class="case-bar" aria-hidden="true"></div>
+    <main class="case" id="main">
+      <a class="case__back mono caps" href="/#works" data-back="foresail"
+        ><span class="arrow arrow--back" aria-hidden="true">←</span> К работам</a
+      >
+      <p class="case__meta mono caps">Хакатон / КЦФ 2026</p>
+      <h1 class="case__title head">Foresail</h1>
+
+      <section
+        class="gallery"
+        id="gallery"
+        data-gallery
+        data-index="0"
+        aria-roledescription="галерея"
+        aria-label="Скриншоты Foresail"
+        style="--ar: 820 / 460; --ar-m: 350 / 375"
+      >
+        <div class="gallery__stage">
+          <div class="gallery__slide is-current">
+            <img
+              class="gallery__img"
+              src="/img/projects/foresail-1.jpg"
+              width="866"
+              height="1174"
+              alt="Foresail: карта маршрута по Каспию от Ноушехра до Астрахани с прогнозом волн и ветра в портах"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <div class="gallery__bar">
+          <p class="gallery__caption mono" aria-hidden="true">
+            <span class="gallery__count"><span class="gallery__num"><span>1</span></span>/3</span
+            ><span class="gallery__label">Карта маршрута</span>
+          </p>
+          <p class="sr-only" aria-live="polite" data-gallery-live></p>
+          <div class="gallery__controls">
+            <button class="gallery__btn gallery__btn--prev mono" type="button" data-dir="-1" aria-label="Предыдущий скриншот">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button class="gallery__btn gallery__btn--next mono" type="button" data-dir="1" aria-label="Следующий скриншот">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <script type="application/json" data-gallery-frames>
+          [
+            {
+              "src": "/img/projects/foresail-1.jpg",
+              "width": 866,
+              "height": 1174,
+              "caption": "Карта маршрута",
+              "alt": "Foresail: карта маршрута по Каспию от Ноушехра до Астрахани с прогнозом волн и ветра в портах"
+            },
+            {
+              "src": "/img/projects/foresail-2.jpg",
+              "width": 1356,
+              "height": 1174,
+              "caption": "Качество прогноза",
+              "alt": "Foresail: экран качества модели прогноза — метрики и состояние симулятора по портам"
+            },
+            {
+              "src": "/img/projects/foresail-3.jpg",
+              "width": 866,
+              "height": 1174,
+              "caption": "Варианты маршрута",
+              "alt": "Foresail: варианты маршрута из Ноушехра в Астрахань с ранжированием по скорости, цене и следу CO₂"
+            }
+          ]
+        </script>
+      </section>
+
+      <p class="case__desc">
+        <span class="d"
+          ><span class="ln">Предиктивный цифровой двойник мультимодального хаба МТК «Север–Юг».</span
+          ><span class="ln">Хакатон КЦФ 2026, кейс 2, трек 3 «Цифровая экосистема МТК „Север–Юг“».</span></span
+        >
+        <span class="m"
+          ><span class="ln">Предиктивный цифровой двойник</span
+          ><span class="ln">мультимодального хаба МТК «Север–Юг».</span
+          ><span class="ln">КЦФ 2026, кейс 2, трек 3 «Цифровая</span
+          ><span class="ln">экосистема МТК „Север–Юг“».</span></span
+        >
+      </p>
+      <a
+        class="case__repo ulink mono caps"
+        href="https://github.com/Athariyah/Foresail"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Репозиторий на GitHub<span class="sr-only"> (откроется в новой вкладке)</span>
+        <span class="arrow" aria-hidden="true">↗</span></a
+      >
+    </main>
+  </body>
+</html>

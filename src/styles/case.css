@@ -1,0 +1,338 @@
+/* ==========================================================================
+   Страница кейса и галерея.
+   Десктоп — фрейм 900 px из Figma, мобильный — 390 (calc(N * var(--u))).
+   ========================================================================== */
+
+.case-bar {
+  height: calc(8 * var(--u));
+  background: var(--acid);
+  transform-origin: left center;
+}
+
+.case {
+  padding: calc(14 * var(--u)) calc(20 * var(--u)) calc(32 * var(--u));
+}
+
+.case__back {
+  display: block;
+  width: fit-content;
+  padding-block: 2px;
+  font-size: max(11px, calc(12 * var(--u)));
+  line-height: 1.3;
+}
+
+.case__back .arrow--back {
+  transition: transform 0.4s var(--ease-out);
+}
+
+.case__back:hover .arrow--back,
+.case__back:focus-visible .arrow--back {
+  transform: translateX(-4px);
+}
+
+.case__meta {
+  margin-top: calc(29 * var(--u));
+  font-size: max(10px, calc(11 * var(--u)));
+  color: var(--forest);
+}
+
+.case__title {
+  margin-top: calc(11 * var(--u));
+  margin-left: calc(-3 * var(--u));
+  font-size: calc(61 * var(--u));
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+}
+
+.case__desc {
+  margin-top: calc(23 * var(--u));
+  min-height: calc(4 * 1.45em);
+  font-size: max(14px, calc(14 * var(--u)));
+  line-height: 1.45;
+}
+
+.case__repo {
+  display: block;
+  width: fit-content;
+  margin-top: calc(24.8 * var(--u));
+  font-size: max(11px, calc(11 * var(--u)));
+  color: var(--forest);
+}
+
+@media (min-width: 900px) {
+  .case-bar {
+    height: 9px;
+  }
+  .case {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 19px 40px 48px;
+  }
+  .case__back {
+    font-size: 12px;
+  }
+  .case__meta {
+    margin-top: 31px;
+    font-size: 12px;
+  }
+  .case__title {
+    margin-top: 6.4px;
+    font-size: 108px;
+    line-height: 0.83;
+  }
+  .case__desc {
+    margin-top: 21px;
+    min-height: calc(3 * 1.45em);
+    font-size: 18px;
+  }
+  .case__repo {
+    margin-top: 35.7px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- Галерея ---------- */
+.gallery {
+  margin-top: calc(14.5 * var(--u));
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.gallery__stage {
+  position: relative;
+  aspect-ratio: var(--ar-m);
+  max-height: 72svh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  view-transition-name: stage;
+}
+
+.gallery__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.gallery__img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Перелёт из обложки карточки — только для первого кадра */
+.gallery[data-index='0'] .gallery__slide.is-current .gallery__img {
+  view-transition-name: shot;
+}
+
+.gallery__bar {
+  display: flex;
+  align-items: center;
+  height: 44px;
+}
+
+.gallery__caption {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding-left: calc(8 * var(--u));
+  font-size: max(11px, calc(11 * var(--u)));
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.gallery__count {
+  display: inline-flex;
+  align-items: flex-start;
+  flex: none;
+  line-height: 1.3;
+}
+
+/* Окно для «перекатывающейся» цифры счётчика */
+.gallery__num {
+  position: relative;
+  display: block;
+  width: 1ch;
+  height: 1.3em;
+  overflow: hidden;
+}
+
+.gallery__num > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 1.3;
+}
+
+.gallery__label {
+  display: inline-block;
+  margin-left: 2ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gallery__controls {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+}
+
+.gallery__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  font-size: 23px;
+  line-height: 1;
+  color: var(--ink);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.gallery__btn > span {
+  display: block;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.gallery__btn--prev {
+  background: var(--paper);
+}
+
+.gallery__btn--next {
+  background: var(--acid);
+}
+
+/* Отклик: короткая чернильная вспышка ступенями */
+.gallery__btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gallery__btn.is-hit::after {
+  animation: hit 0.24s steps(3, end);
+}
+
+@keyframes hit {
+  from {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) {
+  .gallery__btn--prev:hover > span {
+    transform: translateX(-3px);
+  }
+  .gallery__btn--next:hover > span {
+    transform: translateX(3px);
+  }
+}
+
+.gallery__btn--prev:focus-visible > span {
+  transform: translateX(-3px);
+}
+
+.gallery__btn--next:focus-visible > span {
+  transform: translateX(3px);
+}
+
+.gallery__btn:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: -4px;
+}
+
+.gallery__btn--next:focus-visible {
+  outline-color: var(--ink);
+}
+
+.gallery__btn:active > span {
+  transform: scale(0.88);
+}
+
+@media (min-width: 900px) {
+  .gallery {
+    margin-top: 39.4px;
+  }
+  .gallery__stage {
+    aspect-ratio: var(--ar);
+    max-height: none;
+  }
+  .gallery__caption {
+    padding-left: 16px;
+    font-size: 13px;
+  }
+}
+
+/* ==========================================================================
+   Появление страницы без View Transitions (прямое открытие, Firefox и т. п.)
+   ========================================================================== */
+.motion.is-entering .case-bar {
+  animation: bar-in 0.5s var(--ease-out) both;
+}
+
+.motion.is-entering .case__back,
+.motion.is-entering .case__meta {
+  animation: case-fade 0.4s var(--ease-out) 0.08s both;
+}
+
+.motion.is-entering .case__title {
+  animation: case-rise 0.6s var(--ease-snap) 0.1s both;
+}
+
+.motion.is-entering .gallery {
+  animation: case-rise 0.6s var(--ease-out) 0.18s both;
+}
+
+.motion.is-entering .gallery__img {
+  animation: case-shot 0.9s var(--ease-out) 0.18s both;
+}
+
+.motion.is-entering .case__desc,
+.motion.is-entering .case__repo {
+  animation: case-fade 0.5s var(--ease-out) 0.34s both;
+}
+
+@keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes case-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes case-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes case-shot {
+  from {
+    transform: scale(1.04);
+  }
+}
