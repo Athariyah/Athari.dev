@@ -24,6 +24,11 @@
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         d.classList.add('js');
         if (!reduce) d.classList.add('motion');
+        /* Страховка: если модуль главной не загрузился или упал до раскрытий,
+           снимаем начальные «скрытые» состояния — контент виден без анимаций */
+        setTimeout(function () {
+          if (!window.__athariReady) d.classList.remove('motion', 'intro', 'intro-run');
+        }, 2500);
         var store = null;
         try { store = window.sessionStorage; } catch (e) {}
         var get = function (k) { try { return store && store.getItem(k); } catch (e) { return null; } };

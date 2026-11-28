@@ -45,4 +45,6 @@ initNav();
 initCards();
 initButtonFeedback();
 initReveals();
+// Раскрытия подключены — страховка в <head> больше не нужна
+window.__athariReady = true;
 initHeroIntro().then(initParallax);

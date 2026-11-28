@@ -27,9 +27,33 @@ function trailingSlashRedirect() {
   };
 }
 
+/**
+ * Open Graph требует абсолютный адрес картинки превью. Адрес сайта задаётся при сборке:
+ *   SITE_URL=https://example.com npm run build
+ * Без SITE_URL пути остаются относительными, а сборка напоминает об этом.
+ */
+function absoluteOgImage() {
+  const site = (process.env.SITE_URL || '').trim().replace(/\/+$/, '');
+  let warned = false;
+  return {
+    name: 'athari:absolute-og-image',
+    apply: 'build',
+    transformIndexHtml(html) {
+      if (!site) {
+        if (!warned) {
+          warned = true;
+          console.warn('[athari] SITE_URL не задан: og:image останется относительным, превью в соцсетях может не появиться.');
+        }
+        return html;
+      }
+      return html.replace(/(<meta\s+property="og:image"\s+content=")\//g, `$1${site}/`);
+    },
+  };
+}
+
 export default defineConfig({
   appType: 'mpa',
-  plugins: [trailingSlashRedirect()],
+  plugins: [trailingSlashRedirect(), absoluteOgImage()],
   build: {
     rolldownOptions: {
       input: {

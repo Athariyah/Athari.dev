@@ -23,8 +23,20 @@ npm run preview   # проверка собранной версии: http://loc
 | `/projects/foresail`    | `projects/foresail.html`    |
 
 Кейсы — отдельные HTML-файлы, поэтому прямые ссылки и обновление страницы работают без серверной маршрутизации.
-Vite, Netlify, Vercel, Cloudflare Pages и GitHub Pages сами отдают `/projects/<slug>` из `<slug>.html`.
-Для nginx нужна строка `try_files $uri $uri.html $uri/ =404;`.
+
+## Публикация
+
+- **Только корень домена.** Все пути абсолютные (`/img/…`, `/projects/…`), поэтому сайт должен открываться
+  с корня домена: `https://athari.dev/`, а не `https://<user>.github.io/Athari.dev/`.
+  Для GitHub Pages подключите свой домен.
+- **Чистые адреса кейсов.** Vite, Netlify, Cloudflare Pages и GitHub Pages сами отдают `/projects/<slug>` из `<slug>.html`.
+  Для Vercel это включает `vercel.json` (`cleanUrls`). Для nginx нужна строка `try_files $uri $uri.html $uri/ =404;`.
+- **Превью в соцсетях.** Open Graph требует абсолютный адрес картинки. Передайте адрес сайта при сборке,
+  иначе `og:image` останется относительным (сборка об этом предупредит):
+
+  ```bash
+  SITE_URL=https://athari.dev npm run build
+  ```
 
 ## Структура
 

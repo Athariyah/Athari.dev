@@ -87,13 +87,17 @@ export function initNav() {
   update();
   requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('is-instant')));
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => {
+  // После изменения макета (ресайз, загрузка шрифтов) заново выбираем раздел и двигаем линию
+  const relayout = () => {
     nav.classList.add('is-instant');
+    pick();
     update();
     requestAnimationFrame(() => nav.classList.remove('is-instant'));
-  });
-  document.fonts?.ready.then(update);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', relayout);
+  document.fonts?.ready.then(relayout);
 
   // Наведение мышью — линия «примеряется» к пункту и возвращается к активному
   links.forEach((link) => {

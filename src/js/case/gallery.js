@@ -42,6 +42,28 @@ export function initGallery(root) {
 
   const currentSlide = () => stage.querySelector('.gallery__slide.is-current');
 
+  // Пока кадр грузится (медленная сеть) — видна подпись «Загрузка…», при ошибке — понятное сообщение
+  // вместо значка битой картинки. Индекс, подпись и счётчик при этом остаются синхронными.
+  const watchLoading = (slide, img) => {
+    if (img.complete && img.naturalWidth > 0) return;
+    const status = document.createElement('span');
+    status.className = 'gallery__status mono';
+    status.setAttribute('aria-hidden', 'true');
+    const setState = (state, text) => {
+      slide.classList.remove('is-loading', 'is-error');
+      if (state) slide.classList.add(state);
+      status.textContent = text;
+    };
+    if (img.complete) setState('is-error', 'Скриншот не загрузился');
+    else setState('is-loading', 'Загрузка…');
+    slide.append(status);
+    img.addEventListener('load', () => {
+      setState(null, '');
+      status.remove();
+    });
+    img.addEventListener('error', () => setState('is-error', 'Скриншот не загрузился'));
+  };
+
   const makeSlide = (frame) => {
     const slide = document.createElement('div');
     slide.className = 'gallery__slide is-current';
@@ -53,8 +75,13 @@ export function initGallery(root) {
     img.alt = frame.alt;
     img.draggable = false;
     slide.append(img);
+    watchLoading(slide, img);
     return slide;
   };
+
+  // Первый кадр уже в разметке — следим и за ним
+  const initialSlide = stage.querySelector('.gallery__slide');
+  if (initialSlide) watchLoading(initialSlide, initialSlide.querySelector('.gallery__img'));
 
   // --- Изображение: вперёд — новый кадр справа, назад — слева ---
   const swapImage = (dir) => {
@@ -134,7 +161,12 @@ export function initGallery(root) {
     }, 260);
   };
 
+  // Активный свайп (объявлен здесь, чтобы любое переключение могло его сбросить)
+  let drag = null;
+
   const go = (dir) => {
+    // Кнопка или стрелка во время свайпа отменяют жест: его pointerup не переключит кадр второй раз
+    drag = null;
     index = (index + dir + total) % total;
     root.dataset.index = String(index);
     swapImage(dir);
@@ -162,8 +194,6 @@ export function initGallery(root) {
   });
 
   // --- Свайп на сенсорных экранах; вертикальная прокрутка остаётся за браузером ---
-  let drag = null;
-
   const springBack = (slide, fromPx) => {
     slide.style.transform = '';
     if (reduce || !fromPx) return;
