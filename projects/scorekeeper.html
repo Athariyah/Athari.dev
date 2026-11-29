@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScoreKeeper — спортивное табло · Ислам Исмаилов</title>
+    <meta
+      name="description"
+      content="ScoreKeeper — автоматизированный счётчик для тенниса и волейбола, который выводит счёт на телевизор как на табло. Проект для Спортивной комиссии ДГУ."
+    />
+    <meta name="theme-color" content="#7EF221" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="ScoreKeeper — спортивное табло" />
+    <meta property="og:image" content="/img/projects/scorekeeper-1.jpg" />
+    <link rel="expect" href="#gallery" blocking="render" />
+    <link rel="preload" as="image" href="/img/projects/scorekeeper-1.jpg" fetchpriority="high" />
+    <script>
+      /* Короткое появление по умолчанию; при межстраничном View Transition его заменяет перелёт обложки */
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion', 'is-entering');
+        window.addEventListener('pagereveal', function (e) {
+          if (e.viewTransition) d.classList.remove('is-entering');
+        });
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/case.css" />
+    <script type="module" src="/src/js/case.js"></script>
+  </head>
+  <body>
+    <div class="case-bar" aria-hidden="true"></div>
+    <main class="case" id="main">
+      <a class="case__back mono caps" href="/#works" data-back="scorekeeper"
+        ><span class="arrow arrow--back" aria-hidden="true">←</span> К работам</a
+      >
+      <p class="case__meta mono caps">Некоммерческий / Завершён</p>
+      <h1 class="case__title head">ScoreKeeper</h1>
+
+      <section
+        class="gallery"
+        id="gallery"
+        data-gallery
+        data-index="0"
+        aria-roledescription="галерея"
+        aria-label="Скриншоты ScoreKeeper"
+        style="--ar: 820 / 461; --ar-m: 350 / 197"
+      >
+        <div class="gallery__stage">
+          <div class="gallery__slide is-current">
+            <img
+              class="gallery__img"
+              src="/img/projects/scorekeeper-1.jpg"
+              width="1920"
+              height="1080"
+              alt="ScoreKeeper: стартовый экран с выбором вида спорта — волейбол или теннис"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <div class="gallery__bar">
+          <p class="gallery__caption mono" aria-hidden="true">
+            <span class="gallery__count"><span class="gallery__num"><span>1</span></span>/3</span
+            ><span class="gallery__label">Выбор вида спорта</span>
+          </p>
+          <p class="sr-only" aria-live="polite" data-gallery-live></p>
+          <div class="gallery__controls">
+            <button class="gallery__btn gallery__btn--prev mono" type="button" data-dir="-1" aria-label="Предыдущий скриншот">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button class="gallery__btn gallery__btn--next mono" type="button" data-dir="1" aria-label="Следующий скриншот">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <script type="application/json" data-gallery-frames>
+          [
+            {
+              "src": "/img/projects/scorekeeper-1.jpg",
+              "width": 1920,
+              "height": 1080,
+              "caption": "Выбор вида спорта",
+              "alt": "ScoreKeeper: стартовый экран с выбором вида спорта — волейбол или теннис"
+            },
+            {
+              "src": "/img/projects/scorekeeper-2.jpg",
+              "width": 1920,
+              "height": 1080,
+              "caption": "Настройка матча",
+              "alt": "ScoreKeeper: окно настройки матча — пресеты, количество партий и очков в партии"
+            },
+            {
+              "src": "/img/projects/scorekeeper-3.jpg",
+              "width": 1920,
+              "height": 1080,
+              "caption": "Волейбольное табло",
+              "alt": "ScoreKeeper: волейбольное табло со счётом команд, партиями и управлением матчем"
+            }
+          ]
+        </script>
+      </section>
+
+      <p class="case__desc">
+        <span class="d"
+          ><span class="ln">Автоматизированный счётчик для тенниса и волейбола. Система выводит счёт</span
+          ><span class="ln">на телевизор, который служит табло. Некоммерческий проект завершён</span
+          ><span class="ln">по запросу Спортивной комиссии ДГУ.</span></span
+        >
+        <span class="m"
+          ><span class="ln">Автоматизированный счётчик для тенниса</span
+          ><span class="ln">и волейбола. Система выводит счёт</span
+          ><span class="ln">на телевизор, который служит табло.</span
+          ><span class="ln">Создан по запросу Спортивной комиссии ДГУ.</span></span
+        >
+      </p>
+      <a
+        class="case__repo ulink mono caps"
+        href="https://github.com/Athariyah/ScoreKeeper"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Репозиторий на GitHub<span class="sr-only"> (откроется в новой вкладке)</span>
+        <span class="arrow" aria-hidden="true">↗</span></a
+      >
+    </main>
+  </body>
+</html>
